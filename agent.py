@@ -59,13 +59,30 @@ def step(message, state, classify):
         return ('Con gusto te oriento! Para consultar o cambiar un pedido, contacta a la encargada por el canal donde lo realizaste. '
                 'Este prototipo no está conectado al registro de pedidos y no puede confirmar estatus ni cambios. No compartas datos personales aquí.'), {}, 'orientacion_pedido'
     help_request = bool(re.search(r'\b(ayuda|sugerencias|ideas|recomiend\w*)\b', command))
+    product = next((name for name, pattern in (
+        ('clickers', r'\bclickers?\b'), ('llaveros', r'\bllaveros?\b'),
+        ('macetas', r'\bmacetas?\b')) if re.search(pattern, command)), None)
     if help_request:
+        if product:
+            return (f'Claro! Busquemos ideas de {product}. Los buscas para ti o para regalar?'), {'orientando': True, 'producto_sugerido': product}, 'sugerencias_producto'
         note = ' Dejamos la cotización actual; cuando decidas, pulsa Preparar una cotización para empezar de nuevo.' if state.get('capturando') else ''
         return ('Vamos a buscar ideas! Podemos explorar llaveros para recuerdos, macetas para decorar o clickers. '
                 'Son ideas de referencia; el diseño y la disponibilidad necesitan revisión. Es para regalar, decorar u organizar?' + note), {'orientando': True}, 'ayuda'
     if state.get('orientando') and command not in ('cotizar', 'presupuesto', 'quiero cotizar'):
-        return ('Gracias por contarme! Como punto de partida, un llavero puede ser un recuerdo y una maceta una opción decorativa. '
-                'No puedo confirmar un diseño personalizado ni su precio. Si ya tienes una idea, pulsa Preparar una cotización para reunir los detalles.'), state, 'sugerencias'
+        if product:
+            state['producto_sugerido'] = product
+            return f'Claro! Te interesan los {product}. Los buscas para ti o para regalar?', state, 'sugerencias_producto'
+        chosen = state.get('producto_sugerido')
+        if chosen in ('clickers', 'llaveros', 'macetas'):
+            ideas = {
+                'clickers': 'podrías explorar una combinación de colores o una temática que le guste a quien lo recibirá',
+                'llaveros': 'podrías explorar una inicial, una figura sencilla o una temática para el recuerdo',
+                'macetas': 'podrías explorar una forma geométrica o colores que combinen con el espacio',
+            }
+            return (f'Para los {chosen}, {ideas[chosen]}. Son propuestas para revisar con la encargada, no diseños confirmados. '
+                    'Si quieres preparar una solicitud, pulsa Preparar una cotización.'), state, 'sugerencias_contexto'
+        return ('Con gusto! Para regalar podemos explorar llaveros o clickers; para decorar, macetas. '
+                'Cuál de esos productos te interesa?'), state, 'sugerencias'
     if state.get('capturando'):
         field = FIELDS[len(pending)]
         value = text

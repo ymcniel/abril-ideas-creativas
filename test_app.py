@@ -30,6 +30,17 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_suggestions_keep_product(self):
+        for product in ('clickers', 'llaveros', 'macetas'):
+            state = self.chat('quiero sugerencias')['estado']
+            result = self.chat(product, state)
+            self.assertEqual(result['estado']['producto_sugerido'], product)
+            self.assertIn(product, result['respuesta'])
+            result = self.chat('para regalar', result['estado'])
+            self.assertEqual(result['accion'], 'sugerencias_contexto')
+            self.assertIn(product, result['respuesta'])
+        result = self.chat('quiero sugerencias de clickers')
+        self.assertEqual(result['estado']['producto_sugerido'], 'clickers')
     def test_flexible_dates(self):
         from agent import parse_delivery_date
         year = date.today().year + 1
