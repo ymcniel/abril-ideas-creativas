@@ -1,10 +1,39 @@
 """Agente reactivo con estado explícito por sesión, sin pedidos automáticos."""
 from datetime import date
 import re
+import unicodedata
 
 FIELDS = ('producto', 'medidas', 'cantidad', 'color', 'fecha')
-QUESTIONS = ('¿Qué producto necesitas?', 'Indica las medidas en centímetros.',
-             '¿Cuántas piezas necesitas?', '¿Qué color deseas?', '¿Para qué fecha? Usa AAAA-MM-DD.')
+QUESTIONS = ('Claro, con gusto te ayudo! Qué producto tienes en mente?', 'Qué medidas necesitas en centímetros? Por ejemplo, 5 x 3 x 1.',
+             'Cuántas piezas necesitas?', 'Qué color te gustaría?', 'Para qué fecha lo necesitas?')
+MONTHS = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+          'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
+
+def parse_delivery_date(text):
+    """Formatos explícitos; números locales siempre día-mes-año."""
+    value = unicodedata.normalize('NFKD', text.lower().strip())
+    value = ''.join(c for c in value if not unicodedata.combining(c))
+    value = re.sub(r'\bde\b', ' ', value)
+    parts = re.split(r'[\s/.,-]+', value.strip())
+    if len(parts) != 3:
+        raise ValueError('Formato no reconocido')
+    a, b, c = parts
+    named = {name: i + 1 for i, name in enumerate(MONTHS)}
+    named['setiembre'] = 9
+    named.update({name[:3]: i + 1 for i, name in enumerate(MONTHS)})
+    if len(a) == 4 and a.isdecimal() and b.isdecimal() and c.isdecimal():
+        year, month, day = int(a), int(b), int(c)
+        ambiguous = False
+    else:
+        if not a.isdecimal() or not c.isdecimal() or len(c) != 4:
+            raise ValueError('Indica el año completo')
+        day, year = int(a), int(c)
+        month = int(b) if b.isdecimal() else named.get(b, 0)
+        ambiguous = b.isdecimal() and 1 <= day <= 12 and day != month
+    parsed = date(year, month, day)
+    if parsed < date.today():
+        raise ValueError('Fecha pasada')
+    return parsed, ambiguous
 ANSWERS = {
  'saludo': 'Hola. Soy el asistente de Abril Ideas Creativas. Puedo orientarte o reunir una solicitud de cotización.',
  'despedida': 'Gracias por consultar Abril Ideas Creativas.',
@@ -26,21 +55,43 @@ def step(message, state, classify):
         return 'Solicitud cancelada.', {}, 'cancelar'
     if not text:
         return 'Escribe un mensaje para continuar.', state, 'entrada_vacia'
+    if command in ('consultar mi pedido', 'estatus de mi pedido', 'solicitar un cambio', 'cambiar orden'):
+        return ('Con gusto te oriento! Para consultar o cambiar un pedido, contacta a la encargada por el canal donde lo realizaste. '
+                'Este prototipo no está conectado al registro de pedidos y no puede confirmar estatus ni cambios. No compartas datos personales aquí.'), {}, 'orientacion_pedido'
+    help_request = bool(re.search(r'\b(ayuda|sugerencias|ideas|recomiend\w*)\b', command))
+    if help_request:
+        note = ' Dejamos la cotización actual; cuando decidas, pulsa Preparar una cotización para empezar de nuevo.' if state.get('capturando') else ''
+        return ('Vamos a buscar ideas! Podemos explorar llaveros para recuerdos, macetas para decorar o clickers. '
+                'Son ideas de referencia; el diseño y la disponibilidad necesitan revisión. Es para regalar, decorar u organizar?' + note), {'orientando': True}, 'ayuda'
+    if state.get('orientando') and command not in ('cotizar', 'presupuesto', 'quiero cotizar'):
+        return ('Gracias por contarme! Como punto de partida, un llavero puede ser un recuerdo y una maceta una opción decorativa. '
+                'No puedo confirmar un diseño personalizado ni su precio. Si ya tienes una idea, pulsa Preparar una cotización para reunir los detalles.'), state, 'sugerencias'
     if state.get('capturando'):
         field = FIELDS[len(pending)]
         value = text
+        if field == 'medidas' and (len(re.findall(r'\d+(?:[.,]\d+)?', text)) < 2 or any(float(n.replace(',', '.')) <= 0 for n in re.findall(r'\d+(?:[.,]\d+)?', text))):
+            return 'Necesito al menos largo y ancho en centímetros para continuar. Puedes escribir, por ejemplo, 5 x 3 x 1. Si todavía no lo sabes, escribe ayuda.', state, 'error_medidas'
         if field == 'cantidad':
             if not text.isdecimal() or not 0 < int(text) <= 10000:
                 return 'Escribe una cantidad entera entre 1 y 10000.', state, 'error_cantidad'
             value = int(text)
         if field == 'fecha':
             try:
-                if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
-                    raise ValueError()
-                if date.fromisoformat(text) < date.today():
-                    raise ValueError()
+                if state.get('fecha_por_confirmar') and command in ('si', 'sí', 'confirmar', 'correcto'):
+                    parsed, ambiguous = parse_delivery_date(state['fecha_por_confirmar'])
+                elif state.get('fecha_por_confirmar') and command == 'no':
+                    state.pop('fecha_por_confirmar', None)
+                    return QUESTIONS[-1], state, 'corregir_fecha'
+                else:
+                    parsed, ambiguous = parse_delivery_date(text)
+                if ambiguous:
+                    state['fecha_por_confirmar'] = parsed.isoformat()
+                    return (f'Te refieres al {parsed.day} de {MONTHS[parsed.month - 1]} de {parsed.year}? '
+                            'Responde sí o escribe la fecha correcta.'), state, 'confirmar_fecha'
+                value = parsed.isoformat()
+                state.pop('fecha_por_confirmar', None)
             except ValueError:
-                return 'Usa una fecha válida, no pasada, en formato AAAA-MM-DD.', state, 'error_fecha'
+                return 'No pude identificar una fecha válida que no haya pasado. Escríbela con el año completo, por ejemplo: 25 de mayo de 2027.', state, 'error_fecha'
         pending[field] = value
         if len(pending) == len(FIELDS):
             state = {'ultima_solicitud': {**pending, 'estado': 'pendiente_revision_humana'}}

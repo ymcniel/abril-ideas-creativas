@@ -30,6 +30,39 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_flexible_dates(self):
+        from agent import parse_delivery_date
+        year = date.today().year + 1
+        for text in [f'25-05-{year}', f'25/05/{year}', f'25-mayo-{year}',
+                     f'25 de mayo de {year}', f'{year}-05-25']:
+            parsed, ambiguous = parse_delivery_date(text)
+            self.assertEqual(parsed, date(year, 5, 25))
+            self.assertFalse(ambiguous)
+        for text in [f'31-02-{year}', '25/05/27', '2000-01-01']:
+            with self.assertRaises(ValueError):
+                parse_delivery_date(text)
+    def test_date_confirmation(self):
+        year = date.today().year + 1
+        state = {'capturando': True, 'pendiente': dict(producto='llavero', medidas='5x3x1', cantidad=1, color='azul')}
+        result = self.chat(f'05/06/{year}', state)
+        self.assertEqual(result['accion'], 'confirmar_fecha')
+        self.assertIn('5 de junio', result['respuesta'])
+        result = self.chat('sí', result['estado'])
+        self.assertEqual(result['accion'], 'solicitud_completa')
+        self.assertEqual(result['estado']['ultima_solicitud']['fecha'], f'{year}-06-05')
+    def test_help_interrupts_quote(self):
+        state = self.chat('cotizar')['estado']
+        result = self.chat('quiero sugerencias', state)
+        self.assertEqual(result['accion'], 'ayuda')
+        self.assertNotIn('pendiente', result['estado'])
+    def test_measurements_and_order_guidance(self):
+        state = self.chat('cotizar')['estado']
+        state = self.chat('llavero', state)['estado']
+        self.assertEqual(self.chat('algo no tan grande', state)['accion'], 'error_medidas')
+        for text in ['consultar mi pedido', 'solicitar un cambio']:
+            result = self.chat(text, state)
+            self.assertEqual(result['accion'], 'orientacion_pedido')
+            self.assertNotIn('pendiente', result['estado'])
     def test_sessions_isolated(self):
         self.chat('cotizar')
         self.assertNotIn('pendiente', self.chat('hola')['estado'])

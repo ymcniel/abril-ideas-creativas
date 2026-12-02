@@ -1,8 +1,11 @@
 import os
+from pathlib import Path
 import requests
 import streamlit as st
+from PIL import Image
 
-st.set_page_config(page_title='Abril Ideas Creativas', page_icon='🌷')
+LOGO = Path(__file__).parent / 'logo_abril.webp'
+st.set_page_config(page_title='Abril Ideas Creativas', page_icon=Image.open(LOGO))
 st.title('Abril Ideas Creativas')
 st.caption('Prototipo académico de orientación para impresión 3D')
 @st.cache_resource
@@ -45,14 +48,25 @@ with st.expander('Clasificar una imagen de referencia'):
                 st.caption('Escribe resultado en el chat para consultar al agente sobre esta imagen.')
             except (requests.RequestException,ValueError):
                 st.error('No fue posible clasificar la imagen. Revisa el archivo o intenta más tarde.')
+st.write('Hola! En qué te puedo ayudar?')
+selected_message = None
+options = [('Preparar una cotización', 'cotizar'), ('Ideas y sugerencias', 'quiero sugerencias'),
+           ('Consultar mi pedido', 'consultar mi pedido'), ('Solicitar un cambio', 'solicitar un cambio')]
+columns = st.columns(2)
+for index, (label, command) in enumerate(options):
+    if columns[index % 2].button(label, use_container_width=True):
+        selected_message = command
+if st.session_state.estado.get('capturando') and st.button('Cancelar cotización'):
+    selected_message = 'cancelar'
 if st.button('Borrar mi conversación'):
     st.session_state.estado = {}
     st.session_state.mensajes = []
     st.rerun()
 for role, message in st.session_state.mensajes:
-    with st.chat_message(role):
+    with st.chat_message(role, avatar=str(LOGO) if role == 'assistant' else None):
         st.write(message)
-if message := st.chat_input('Pregunta por productos o escribe cotizar'):
+typed_message = st.chat_input('Escribe aquí o elige una opción de arriba')
+if message := (selected_message or typed_message):
     try:
         response = requests.post(api + '/chat', json={'mensaje': message, 'estado': st.session_state.estado}, headers=headers,timeout=20)
         data = response.json()
