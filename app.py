@@ -1,4 +1,5 @@
 import os
+import base64
 from pathlib import Path
 import requests
 import streamlit as st
@@ -6,7 +7,19 @@ from PIL import Image
 
 LOGO = Path(__file__).parent / 'logo_abril.webp'
 st.set_page_config(page_title='Abril Ideas Creativas', page_icon=Image.open(LOGO))
-st.image(str(LOGO), width=380)
+st.markdown(
+    '<style>.stMainBlockContainer{padding-top:2rem;}'
+    '.abril-header{width:240px;max-width:100%;height:158px;overflow:hidden;}'
+    '.abril-header img{width:240px!important;max-width:100%;height:auto;'
+    'display:block;transform:translateY(-40px);}</style>',
+    unsafe_allow_html=True,
+)
+logo_data = base64.b64encode(LOGO.read_bytes()).decode('ascii')
+st.markdown(
+    '<div class="abril-header">'
+    f'<img src="data:image/webp;base64,{logo_data}" alt="Abril Ideas Creativas"></div>',
+    unsafe_allow_html=True,
+)
 st.caption('Prototipo académico de orientación para impresión 3D')
 @st.cache_resource
 def internal_backend():
