@@ -6,7 +6,7 @@ from PIL import Image
 
 LOGO = Path(__file__).parent / 'logo_abril.webp'
 st.set_page_config(page_title='Abril Ideas Creativas', page_icon=Image.open(LOGO))
-st.title('Abril Ideas Creativas')
+st.image(str(LOGO), width=380)
 st.caption('Prototipo académico de orientación para impresión 3D')
 @st.cache_resource
 def internal_backend():
