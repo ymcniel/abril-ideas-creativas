@@ -9,9 +9,9 @@ LOGO = Path(__file__).parent / 'logo_abril.webp'
 st.set_page_config(page_title='Abril Ideas Creativas', page_icon=Image.open(LOGO))
 st.markdown(
     '<style>.stMainBlockContainer{padding-top:2rem;}'
-    '.abril-header{width:240px;max-width:100%;height:158px;overflow:hidden;}'
+    '.abril-header{width:240px;max-width:100%;height:174px;overflow:hidden;}'
     '.abril-header img{width:240px!important;max-width:100%;height:auto;'
-    'display:block;transform:translateY(-40px);}</style>',
+    'display:block;transform:translateY(-28px);}</style>',
     unsafe_allow_html=True,
 )
 logo_data = base64.b64encode(LOGO.read_bytes()).decode('ascii')
