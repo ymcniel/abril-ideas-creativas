@@ -1,0 +1,49 @@
+import unittest
+from datetime import date, timedelta
+from api import create_app
+
+class AppTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = create_app().test_client()
+    def chat(self, message, state=None):
+        r = self.client.post('/chat', json={'mensaje': message, 'estado': state or {}})
+        self.assertEqual(r.status_code, 200)
+        return r.json
+    def test_health(self):
+        self.assertEqual(self.client.get('/health').status_code, 200)
+    def test_invalid_json(self):
+        for data in [[], None, {'mensaje': 5}]:
+            self.assertEqual(self.client.post('/chat', json=data).status_code, 400)
+    def test_unknown(self):
+        self.assertEqual(self.chat('xyz123 zxq')['accion'], 'desconocido')
+    def test_quote_and_validation(self):
+        state = self.chat('cotizar')['estado']
+        for text in ['llaveros', '5 x 3 x 1 cm']:
+            state = self.chat(text, state)['estado']
+        self.assertEqual(self.chat('0', state)['accion'], 'error_cantidad')
+        state = self.chat('12', state)['estado']
+        state = self.chat('azul', state)['estado']
+        self.assertEqual(self.chat('2000-01-01', state)['accion'], 'error_fecha')
+        result = self.chat(str(date.today() + timedelta(days=30)), state)
+        self.assertEqual(result['accion'], 'solicitud_completa')
+        self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
+    def test_cancel(self):
+        self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_sessions_isolated(self):
+        self.chat('cotizar')
+        self.assertNotIn('pendiente', self.chat('hola')['estado'])
+    def test_bad_state(self):
+        self.assertEqual(self.client.post('/chat', json={'mensaje':'hola','estado':{'pendiente':{'fecha':'x'}}}).status_code,400)
+    def test_image_missing(self):
+        self.assertEqual(self.client.post('/predict-image').status_code,400)
+    def test_image_invalid(self):
+        import io
+        self.assertEqual(self.client.post('/predict-image',data={'file':(io.BytesIO(b'not image'),'fake.jpg')}).status_code,400)
+    def test_visual_context(self):
+        r=self.chat('resultado',{'visual':{'categoria':'macetas'}})
+        self.assertEqual(r['accion'],'interpretar_imagen')
+        self.assertIn('macetas',r['respuesta'])
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

@@ -1,0 +1,67 @@
+import os
+import requests
+import streamlit as st
+
+st.set_page_config(page_title='Abril Ideas Creativas', page_icon='🌷')
+st.title('Abril Ideas Creativas')
+st.caption('Prototipo académico de orientación para impresión 3D')
+@st.cache_resource
+def internal_backend():
+    from backend_runtime import start_backend
+    return start_backend()
+
+# Sin URL externa inicia una API Flask WSGI interna en el mismo contenedor.
+# Así la app publicada no depende de mantener abierta una sesión de Colab.
+try:
+    external = os.environ.get('API_URL') or st.secrets.get('API_URL', '')
+except st.errors.StreamlitSecretNotFoundError:
+    external = ''
+if external:
+    api = external.rstrip('/')
+    try:
+        key = os.environ.get('API_KEY') or st.secrets.get('API_KEY', '')
+    except st.errors.StreamlitSecretNotFoundError:
+        key = ''
+else:
+    api, key = internal_backend()
+headers = {'X-API-Key': key} if key else {}
+st.session_state.setdefault('estado', {})
+st.session_state.setdefault('mensajes', [])
+st.info('No ingreses nombres, domicilios ni datos de pago. Las solicitudes no se envían al negocio; requieren revisión humana.')
+with st.expander('Clasificar una imagen de referencia'):
+    image = st.file_uploader('JPG, PNG o WEBP hasta 5 MB', type=['jpg','jpeg','png','webp'])
+    if image is not None:
+        st.image(image, width=300)
+        if st.button('Clasificar imagen'):
+            try:
+                if image.size > 5 * 1024 * 1024:
+                    raise ValueError('Tamaño no permitido')
+                response = requests.post(api + '/predict-image',files={'file':(image.name,image.getvalue(),image.type)},headers=headers,timeout=120)
+                response.raise_for_status()
+                prediction=response.json()
+                st.session_state.estado['visual']={'categoria':prediction['categoria']}
+                st.warning(prediction['advertencia'])
+                st.write('Categoría propuesta:', prediction['categoria'])
+                st.caption('Escribe resultado en el chat para consultar al agente sobre esta imagen.')
+            except (requests.RequestException,ValueError):
+                st.error('No fue posible clasificar la imagen. Revisa el archivo o intenta más tarde.')
+if st.button('Borrar mi conversación'):
+    st.session_state.estado = {}
+    st.session_state.mensajes = []
+    st.rerun()
+for role, message in st.session_state.mensajes:
+    with st.chat_message(role):
+        st.write(message)
+if message := st.chat_input('Pregunta por productos o escribe cotizar'):
+    try:
+        response = requests.post(api + '/chat', json={'mensaje': message, 'estado': st.session_state.estado}, headers=headers,timeout=20)
+        data = response.json()
+        response.raise_for_status()
+    except (requests.RequestException, ValueError):
+        st.error('El servicio no está disponible. Tu conversación no se ha modificado. Intenta más tarde.')
+    else:
+        st.session_state.estado = data['estado']
+        st.session_state.mensajes.extend([('user', message), ('assistant', data['respuesta'])])
+        st.rerun()
+if st.session_state.estado.get('ultima_solicitud'):
+    st.json(st.session_state.estado['ultima_solicitud'])

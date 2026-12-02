@@ -1,0 +1,101 @@
+texto,intencion
+Hola me gustaría conocer el servicio,saludo
+Buen día busco información de impresión,saludo
+Buenas les puedo hacer una consulta,saludo
+Hola están atendiendo mensajes,saludo
+Buenas tardes tengo una duda,saludo
+Hola es mi primera consulta aquí,saludo
+Qué tal me orientan por favor,saludo
+Buenos días quisiera asesoría,saludo
+Hola vengo a preguntar por sus trabajos,saludo
+Buenas noches necesito orientación,saludo
+Hasta luego gracias por orientarme,despedida
+Ya no necesito nada más gracias,despedida
+Perfecto eso era todo hasta pronto,despedida
+Gracias por responder me despido,despedida
+Nos hablamos después gracias,despedida
+Que estén bien adiós,despedida
+Terminé mi consulta muchas gracias,despedida
+Por ahora es todo hasta luego,despedida
+Les agradezco la información bye,despedida
+Luego regreso con más preguntas gracias,despedida
+Busco una lista de los artículos que ofrecen,productos
+Dónde puedo consultar los modelos que manejan,productos
+Quisiera explorar ejemplos de sus piezas,productos
+Qué tipos de objetos pueden fabricar,productos
+Me interesa saber si hacen macetas,productos
+Puedo ver opciones de clickers,productos
+Manejan recuerdos para fiestas,productos
+Cuál es la variedad de artículos disponibles,productos
+Estoy buscando ideas de regalos impresos,productos
+Hay algún catálogo de figuras y accesorios,productos
+Me pueden decir cuánto vale una maceta,precio
+Necesito conocer el costo por pieza,precio
+Cuánto sale hacer veinte recuerdos,precio
+Qué precio tiene imprimir este diseño,precio
+Se cobra por tamaño o por unidad,precio
+El valor cambia si pido varias piezas,precio
+Qué tan caro resulta un llavero personalizado,precio
+Me orientan sobre la tarifa de impresión,precio
+Cuánto costaría un clicker con iniciales,precio
+Busco el importe aproximado de una figura,precio
+Quiero solicitar un presupuesto formal,cotizacion
+Ayúdenme a preparar una cotización,cotizacion
+Necesito registrar una solicitud para revisar,cotizacion
+Deseo comenzar la solicitud de presupuesto,cotizacion
+Quisiera reunir los datos de mi pedido,cotizacion
+Me ayudan a pedir una propuesta económica,cotizacion
+Quiero enviar los detalles para cotizar,cotizacion
+Vamos a iniciar una cotización nueva,cotizacion
+Necesito preparar una solicitud de piezas,cotizacion
+Cómo empiezo mi solicitud de cotización,cotizacion
+Pueden añadir mis iniciales al diseño,personalizacion
+Quiero cambiar la figura por una forma propia,personalizacion
+Es posible colocar letras en relieve,personalizacion
+Me interesa adaptar un modelo para mi evento,personalizacion
+Se puede grabar una frase en la pieza,personalizacion
+Deseo que cada recuerdo tenga un nombre diferente,personalizacion
+Pueden ajustar el dibujo que les mande,personalizacion
+Quiero una versión exclusiva para mi negocio,personalizacion
+Se puede personalizar con el logo de mi empresa,personalizacion
+Aceptan diseños hechos por el cliente,personalizacion
+Qué filamentos tienen para imprimir,material_color
+Busco una pieza en color morado,material_color
+Hay tonos transparentes o metálicos,material_color
+Me explican de qué plástico hacen las figuras,material_color
+Puedo escoger varios colores en un objeto,material_color
+Qué material recomiendan según el uso,material_color
+Tienen filamento blanco disponible,material_color
+La pieza puede ser de PLA,material_color
+Qué opciones de acabado y color manejan,material_color
+Quisiera saber si imprimen en PETG,material_color
+Les sirve un archivo en formato STL,medidas_archivo
+Cómo indico el alto y el ancho del modelo,medidas_archivo
+Qué dimensiones tengo que proporcionar,medidas_archivo
+Puedo compartir un diseño en 3MF,medidas_archivo
+Las medidas se escriben en milímetros,medidas_archivo
+Necesito indicar también la profundidad,medidas_archivo
+Qué archivo necesitan para revisar la pieza,medidas_archivo
+Debo medir el tamaño total de la figura,medidas_archivo
+Cómo les paso las dimensiones del objeto,medidas_archivo
+Aceptan un modelo digital para revisar,medidas_archivo
+Con cuánta anticipación debo pedir las piezas,entrega
+El pedido puede estar listo antes del sábado,entrega
+Me interesa saber la fecha de disponibilidad,entrega
+Puedo pasar personalmente a recogerlo,entrega
+Cómo coordinamos la recolección,entrega
+Hay servicio de mensajería para la entrega,entrega
+Cuánto tiempo necesitan para terminar cincuenta piezas,entrega
+Es posible recibirlo la próxima semana,entrega
+Qué opciones hay para recibir mi pedido,entrega
+El envío llega a otra ciudad,entrega
+Dónde puedo confirmar los datos de transferencia,pago_contacto
+Necesito comunicarme directamente con la responsable,pago_contacto
+Cómo les mando el comprobante de pago,pago_contacto
+El anticipo se paga al confirmar,pago_contacto
+Me pueden indicar el medio de contacto,pago_contacto
+Con quién reviso la forma de pagar,pago_contacto
+Aceptan depósito para reservar la impresión,pago_contacto
+Quiero hablar con la dueña del negocio,pago_contacto
+Dónde consulto las condiciones de pago,pago_contacto
+Puedo contactar a alguien para confirmar el presupuesto,pago_contacto

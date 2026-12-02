@@ -1,0 +1,201 @@
+texto,intencion,origen,particion
+Hola,saludo,ejemplos_avance2,entrenamiento
+Buenos días,saludo,ejemplos_avance2,entrenamiento
+Buenas tardes,saludo,ejemplos_avance2,entrenamiento
+Buenas noches,saludo,ejemplos_avance2,entrenamiento
+Hola cómo estás,saludo,ejemplos_avance2,entrenamiento
+Buen día me pueden ayudar,saludo,ejemplos_avance2,entrenamiento
+Hola quiero información,saludo,ejemplos_avance2,prueba
+Qué tal buenas,saludo,ejemplos_avance2,entrenamiento
+Hola hay alguien,saludo,ejemplos_avance2,entrenamiento
+Hola quisiera preguntar algo,saludo,ejemplos_avance2,entrenamiento
+Gracias hasta luego,despedida,ejemplos_avance2,prueba
+Adiós,despedida,ejemplos_avance2,prueba
+Nos vemos,despedida,ejemplos_avance2,entrenamiento
+Muchas gracias por tu ayuda,despedida,ejemplos_avance2,entrenamiento
+Eso es todo gracias,despedida,ejemplos_avance2,entrenamiento
+Hasta pronto,despedida,ejemplos_avance2,entrenamiento
+Gracias ya terminé,despedida,ejemplos_avance2,entrenamiento
+Que tengas buen día,despedida,ejemplos_avance2,entrenamiento
+Te agradezco la atención,despedida,ejemplos_avance2,entrenamiento
+Gracias luego los contacto,despedida,ejemplos_avance2,entrenamiento
+Qué productos venden,productos,ejemplos_avance2,entrenamiento
+Qué cosas hacen en impresión 3D,productos,ejemplos_avance2,entrenamiento
+Tienen catálogo,productos,ejemplos_avance2,entrenamiento
+Venden llaveros macetas y clickers,productos,ejemplos_avance2,entrenamiento
+Qué artículos manejan,productos,ejemplos_avance2,entrenamiento
+Muéstrame sus productos,productos,ejemplos_avance2,entrenamiento
+Cuáles son sus categorías,productos,ejemplos_avance2,prueba
+Qué puedo comprar con ustedes,productos,ejemplos_avance2,entrenamiento
+Quiero ver los modelos disponibles,productos,ejemplos_avance2,entrenamiento
+Dónde veo su catálogo de productos,productos,ejemplos_avance2,entrenamiento
+Cuánto cuesta un llavero,precio,ejemplos_avance2,entrenamiento
+Cuál es el precio de una maceta,precio,ejemplos_avance2,entrenamiento
+Cuánto cobran por los clickers,precio,ejemplos_avance2,prueba
+Qué precio tiene este producto,precio,ejemplos_avance2,entrenamiento
+Me puedes decir el costo,precio,ejemplos_avance2,prueba
+Cuánto sale cada pieza,precio,ejemplos_avance2,entrenamiento
+El precio cambia según el tamaño,precio,ejemplos_avance2,entrenamiento
+Cuánto cuesta imprimir una pieza,precio,ejemplos_avance2,entrenamiento
+Cuál sería el costo de este modelo,precio,ejemplos_avance2,entrenamiento
+Quiero conocer los precios,precio,ejemplos_avance2,entrenamiento
+Quiero pedir una cotización,cotizacion,ejemplos_avance2,entrenamiento
+Me ayudas a cotizar un pedido,cotizacion,ejemplos_avance2,entrenamiento
+Necesito cotizar veinte llaveros,cotizacion,ejemplos_avance2,entrenamiento
+Quisiera solicitar presupuesto,cotizacion,ejemplos_avance2,entrenamiento
+Quiero mandar los datos para cotizar,cotizacion,ejemplos_avance2,entrenamiento
+Necesito una cotización para mi evento,cotizacion,ejemplos_avance2,entrenamiento
+Puedo iniciar una solicitud de cotización,cotizacion,ejemplos_avance2,prueba
+Ayúdame a cotizar unas macetas,cotizacion,ejemplos_avance2,prueba
+Quiero un presupuesto de impresión 3D,cotizacion,ejemplos_avance2,entrenamiento
+Cómo solicito una cotización,cotizacion,ejemplos_avance2,entrenamiento
+Pueden poner mi nombre,personalizacion,ejemplos_avance2,entrenamiento
+Se puede personalizar el diseño,personalizacion,ejemplos_avance2,entrenamiento
+Quiero agregar un logotipo,personalizacion,ejemplos_avance2,entrenamiento
+Pueden poner iniciales,personalizacion,ejemplos_avance2,entrenamiento
+Hacen llaveros con nombres,personalizacion,ejemplos_avance2,entrenamiento
+Puedo elegir una frase para la pieza,personalizacion,ejemplos_avance2,entrenamiento
+Quiero un diseño personalizado,personalizacion,ejemplos_avance2,prueba
+Se puede cambiar la forma,personalizacion,ejemplos_avance2,entrenamiento
+Pueden hacer un modelo con mi logo,personalizacion,ejemplos_avance2,prueba
+Puedo agregar un dibujo al producto,personalizacion,ejemplos_avance2,entrenamiento
+Qué materiales usan,material_color,ejemplos_avance2,entrenamiento
+Qué colores tienen,material_color,ejemplos_avance2,entrenamiento
+Trabajan con PLA,material_color,ejemplos_avance2,prueba
+Puedo elegir el color,material_color,ejemplos_avance2,entrenamiento
+Hay material transparente,material_color,ejemplos_avance2,entrenamiento
+Tienen filamento azul,material_color,ejemplos_avance2,entrenamiento
+Cuáles son los colores disponibles,material_color,ejemplos_avance2,entrenamiento
+Con qué material imprimen,material_color,ejemplos_avance2,entrenamiento
+Se pueden combinar dos colores,material_color,ejemplos_avance2,entrenamiento
+Tienen color rosa y morado,material_color,ejemplos_avance2,entrenamiento
+Qué medidas necesitan,medidas_archivo,ejemplos_avance2,entrenamiento
+Les puedo enviar un archivo STL,medidas_archivo,ejemplos_avance2,entrenamiento
+Aceptan archivos de diseño,medidas_archivo,ejemplos_avance2,entrenamiento
+Necesitan el largo y el ancho,medidas_archivo,ejemplos_avance2,prueba
+Cómo les paso las dimensiones,medidas_archivo,ejemplos_avance2,entrenamiento
+En qué formato envío el modelo,medidas_archivo,ejemplos_avance2,entrenamiento
+Puedo mandar el archivo 3MF,medidas_archivo,ejemplos_avance2,entrenamiento
+Necesitan la altura en centímetros,medidas_archivo,ejemplos_avance2,entrenamiento
+Debo enviar las medidas de la pieza,medidas_archivo,ejemplos_avance2,entrenamiento
+Dónde comparto mi archivo para imprimir,medidas_archivo,ejemplos_avance2,entrenamiento
+Cuánto tardan en entregar,entrega,ejemplos_avance2,entrenamiento
+Para cuándo estaría listo,entrega,ejemplos_avance2,entrenamiento
+Hacen envíos,entrega,ejemplos_avance2,entrenamiento
+Puedo recoger el pedido,entrega,ejemplos_avance2,prueba
+Cuál es el tiempo de entrega,entrega,ejemplos_avance2,entrenamiento
+Me lo pueden entregar el viernes,entrega,ejemplos_avance2,entrenamiento
+Cuántos días tarda la impresión,entrega,ejemplos_avance2,prueba
+Dónde se recoge el producto,entrega,ejemplos_avance2,entrenamiento
+Cómo funciona el envío,entrega,ejemplos_avance2,prueba
+Cuándo puedo pasar por mi pedido,entrega,ejemplos_avance2,entrenamiento
+Cómo puedo pagar,pago_contacto,ejemplos_avance2,prueba
+Aceptan transferencia,pago_contacto,ejemplos_avance2,entrenamiento
+Qué métodos de pago tienen,pago_contacto,ejemplos_avance2,entrenamiento
+Con quién puedo hablar,pago_contacto,ejemplos_avance2,entrenamiento
+Quiero contactar a la encargada,pago_contacto,ejemplos_avance2,entrenamiento
+Me pasan su contacto,pago_contacto,ejemplos_avance2,entrenamiento
+Se necesita anticipo,pago_contacto,ejemplos_avance2,prueba
+Puedo hablar con una persona,pago_contacto,ejemplos_avance2,entrenamiento
+A quién le confirmo el pago,pago_contacto,ejemplos_avance2,entrenamiento
+Cómo contacto al negocio,pago_contacto,ejemplos_avance2,entrenamiento
+Hola me gustaría conocer el servicio,saludo,ejemplos_academicos_redactados_para_final,prueba
+Buen día busco información de impresión,saludo,ejemplos_academicos_redactados_para_final,prueba
+Buenas les puedo hacer una consulta,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Hola están atendiendo mensajes,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Buenas tardes tengo una duda,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Hola es mi primera consulta aquí,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Qué tal me orientan por favor,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Buenos días quisiera asesoría,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Hola vengo a preguntar por sus trabajos,saludo,ejemplos_academicos_redactados_para_final,entrenamiento
+Buenas noches necesito orientación,saludo,ejemplos_academicos_redactados_para_final,prueba
+Hasta luego gracias por orientarme,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Ya no necesito nada más gracias,despedida,ejemplos_academicos_redactados_para_final,prueba
+Perfecto eso era todo hasta pronto,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Gracias por responder me despido,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Nos hablamos después gracias,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Que estén bien adiós,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Terminé mi consulta muchas gracias,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Por ahora es todo hasta luego,despedida,ejemplos_academicos_redactados_para_final,prueba
+Les agradezco la información bye,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Luego regreso con más preguntas gracias,despedida,ejemplos_academicos_redactados_para_final,entrenamiento
+Busco una lista de los artículos que ofrecen,productos,ejemplos_academicos_redactados_para_final,prueba
+Dónde puedo consultar los modelos que manejan,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Quisiera explorar ejemplos de sus piezas,productos,ejemplos_academicos_redactados_para_final,prueba
+Qué tipos de objetos pueden fabricar,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Me interesa saber si hacen macetas,productos,ejemplos_academicos_redactados_para_final,prueba
+Puedo ver opciones de clickers,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Manejan recuerdos para fiestas,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Cuál es la variedad de artículos disponibles,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Estoy buscando ideas de regalos impresos,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Hay algún catálogo de figuras y accesorios,productos,ejemplos_academicos_redactados_para_final,entrenamiento
+Me pueden decir cuánto vale una maceta,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Necesito conocer el costo por pieza,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Cuánto sale hacer veinte recuerdos,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Qué precio tiene imprimir este diseño,precio,ejemplos_academicos_redactados_para_final,prueba
+Se cobra por tamaño o por unidad,precio,ejemplos_academicos_redactados_para_final,prueba
+El valor cambia si pido varias piezas,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Qué tan caro resulta un llavero personalizado,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Me orientan sobre la tarifa de impresión,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Cuánto costaría un clicker con iniciales,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Busco el importe aproximado de una figura,precio,ejemplos_academicos_redactados_para_final,entrenamiento
+Quiero solicitar un presupuesto formal,cotizacion,ejemplos_academicos_redactados_para_final,prueba
+Ayúdenme a preparar una cotización,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Necesito registrar una solicitud para revisar,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Deseo comenzar la solicitud de presupuesto,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Quisiera reunir los datos de mi pedido,cotizacion,ejemplos_academicos_redactados_para_final,prueba
+Me ayudan a pedir una propuesta económica,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Quiero enviar los detalles para cotizar,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Vamos a iniciar una cotización nueva,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Necesito preparar una solicitud de piezas,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Cómo empiezo mi solicitud de cotización,cotizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Pueden añadir mis iniciales al diseño,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Quiero cambiar la figura por una forma propia,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Es posible colocar letras en relieve,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Me interesa adaptar un modelo para mi evento,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Se puede grabar una frase en la pieza,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Deseo que cada recuerdo tenga un nombre diferente,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Pueden ajustar el dibujo que les mande,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Quiero una versión exclusiva para mi negocio,personalizacion,ejemplos_academicos_redactados_para_final,entrenamiento
+Se puede personalizar con el logo de mi empresa,personalizacion,ejemplos_academicos_redactados_para_final,prueba
+Aceptan diseños hechos por el cliente,personalizacion,ejemplos_academicos_redactados_para_final,prueba
+Qué filamentos tienen para imprimir,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Busco una pieza en color morado,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Hay tonos transparentes o metálicos,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Me explican de qué plástico hacen las figuras,material_color,ejemplos_academicos_redactados_para_final,prueba
+Puedo escoger varios colores en un objeto,material_color,ejemplos_academicos_redactados_para_final,prueba
+Qué material recomiendan según el uso,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Tienen filamento blanco disponible,material_color,ejemplos_academicos_redactados_para_final,prueba
+La pieza puede ser de PLA,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Qué opciones de acabado y color manejan,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Quisiera saber si imprimen en PETG,material_color,ejemplos_academicos_redactados_para_final,entrenamiento
+Les sirve un archivo en formato STL,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Cómo indico el alto y el ancho del modelo,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Qué dimensiones tengo que proporcionar,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Puedo compartir un diseño en 3MF,medidas_archivo,ejemplos_academicos_redactados_para_final,prueba
+Las medidas se escriben en milímetros,medidas_archivo,ejemplos_academicos_redactados_para_final,prueba
+Necesito indicar también la profundidad,medidas_archivo,ejemplos_academicos_redactados_para_final,prueba
+Qué archivo necesitan para revisar la pieza,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Debo medir el tamaño total de la figura,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Cómo les paso las dimensiones del objeto,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Aceptan un modelo digital para revisar,medidas_archivo,ejemplos_academicos_redactados_para_final,entrenamiento
+Con cuánta anticipación debo pedir las piezas,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+El pedido puede estar listo antes del sábado,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Me interesa saber la fecha de disponibilidad,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Puedo pasar personalmente a recogerlo,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Cómo coordinamos la recolección,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Hay servicio de mensajería para la entrega,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Cuánto tiempo necesitan para terminar cincuenta piezas,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Es posible recibirlo la próxima semana,entrega,ejemplos_academicos_redactados_para_final,prueba
+Qué opciones hay para recibir mi pedido,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+El envío llega a otra ciudad,entrega,ejemplos_academicos_redactados_para_final,entrenamiento
+Dónde puedo confirmar los datos de transferencia,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Necesito comunicarme directamente con la responsable,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Cómo les mando el comprobante de pago,pago_contacto,ejemplos_academicos_redactados_para_final,prueba
+El anticipo se paga al confirmar,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Me pueden indicar el medio de contacto,pago_contacto,ejemplos_academicos_redactados_para_final,prueba
+Con quién reviso la forma de pagar,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Aceptan depósito para reservar la impresión,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Quiero hablar con la dueña del negocio,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Dónde consulto las condiciones de pago,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento
+Puedo contactar a alguien para confirmar el presupuesto,pago_contacto,ejemplos_academicos_redactados_para_final,entrenamiento

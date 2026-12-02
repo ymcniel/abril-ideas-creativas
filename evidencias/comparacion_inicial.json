@@ -1,0 +1,99 @@
+{
+  "muestras": 100,
+  "metodo": "Validación cruzada estratificada de 5 folds, semilla 42",
+  "limitacion": "Frases académicas pequeñas del avance 2; no representan clientes reales. No es una evaluación externa nueva.",
+  "resultados": {
+    "Naive Bayes": {
+      "test_accuracy": {
+        "media": 0.59,
+        "desviacion": 0.037416573867739396,
+        "folds": [
+          0.6,
+          0.55,
+          0.65,
+          0.55,
+          0.6
+        ]
+      },
+      "test_precision_macro": {
+        "media": 0.6443333333333333,
+        "desviacion": 0.07637335195530501,
+        "folds": [
+          0.6333333333333333,
+          0.5666666666666667,
+          0.79,
+          0.6066666666666667,
+          0.625
+        ]
+      },
+      "test_recall_macro": {
+        "media": 0.59,
+        "desviacion": 0.037416573867739396,
+        "folds": [
+          0.6,
+          0.55,
+          0.65,
+          0.55,
+          0.6
+        ]
+      },
+      "test_f1_macro": {
+        "media": 0.5755238095238095,
+        "desviacion": 0.047322505228842085,
+        "folds": [
+          0.5800000000000001,
+          0.5333333333333333,
+          0.6571428571428571,
+          0.5238095238095238,
+          0.5833333333333334
+        ]
+      }
+    },
+    "SVM lineal": {
+      "test_accuracy": {
+        "media": 0.62,
+        "desviacion": 0.05999999999999998,
+        "folds": [
+          0.65,
+          0.55,
+          0.7,
+          0.55,
+          0.65
+        ]
+      },
+      "test_precision_macro": {
+        "media": 0.641,
+        "desviacion": 0.07814232030226786,
+        "folds": [
+          0.6666666666666666,
+          0.5583333333333333,
+          0.7066666666666668,
+          0.5399999999999999,
+          0.7333333333333333
+        ]
+      },
+      "test_recall_macro": {
+        "media": 0.62,
+        "desviacion": 0.05999999999999998,
+        "folds": [
+          0.65,
+          0.55,
+          0.7,
+          0.55,
+          0.65
+        ]
+      },
+      "test_f1_macro": {
+        "media": 0.5968571428571429,
+        "desviacion": 0.07098886885374209,
+        "folds": [
+          0.6333333333333334,
+          0.5266666666666666,
+          0.6704761904761904,
+          0.49714285714285705,
+          0.6566666666666667
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+texto,intencion
+Hola,saludo
+Buenos días,saludo
+Buenas tardes,saludo
+Buenas noches,saludo
+Hola cómo estás,saludo
+Buen día me pueden ayudar,saludo
+Hola quiero información,saludo
+Qué tal buenas,saludo
+Hola hay alguien,saludo
+Hola quisiera preguntar algo,saludo
+Gracias hasta luego,despedida
+Adiós,despedida
+Nos vemos,despedida
+Muchas gracias por tu ayuda,despedida
+Eso es todo gracias,despedida
+Hasta pronto,despedida
+Gracias ya terminé,despedida
+Que tengas buen día,despedida
+Te agradezco la atención,despedida
+Gracias luego los contacto,despedida
+Qué productos venden,productos
+Qué cosas hacen en impresión 3D,productos
+Tienen catálogo,productos
+Venden llaveros macetas y clickers,productos
+Qué artículos manejan,productos
+Muéstrame sus productos,productos
+Cuáles son sus categorías,productos
+Qué puedo comprar con ustedes,productos
+Quiero ver los modelos disponibles,productos
+Dónde veo su catálogo de productos,productos
+Cuánto cuesta un llavero,precio
+Cuál es el precio de una maceta,precio
+Cuánto cobran por los clickers,precio
+Qué precio tiene este producto,precio
+Me puedes decir el costo,precio
+Cuánto sale cada pieza,precio
+El precio cambia según el tamaño,precio
+Cuánto cuesta imprimir una pieza,precio
+Cuál sería el costo de este modelo,precio
+Quiero conocer los precios,precio
+Quiero pedir una cotización,cotizacion
+Me ayudas a cotizar un pedido,cotizacion
+Necesito cotizar veinte llaveros,cotizacion
+Quisiera solicitar presupuesto,cotizacion
+Quiero mandar los datos para cotizar,cotizacion
+Necesito una cotización para mi evento,cotizacion
+Puedo iniciar una solicitud de cotización,cotizacion
+Ayúdame a cotizar unas macetas,cotizacion
+Quiero un presupuesto de impresión 3D,cotizacion
+Cómo solicito una cotización,cotizacion
+Pueden poner mi nombre,personalizacion
+Se puede personalizar el diseño,personalizacion
+Quiero agregar un logotipo,personalizacion
+Pueden poner iniciales,personalizacion
+Hacen llaveros con nombres,personalizacion
+Puedo elegir una frase para la pieza,personalizacion
+Quiero un diseño personalizado,personalizacion
+Se puede cambiar la forma,personalizacion
+Pueden hacer un modelo con mi logo,personalizacion
+Puedo agregar un dibujo al producto,personalizacion
+Qué materiales usan,material_color
+Qué colores tienen,material_color
+Trabajan con PLA,material_color
+Puedo elegir el color,material_color
+Hay material transparente,material_color
+Tienen filamento azul,material_color
+Cuáles son los colores disponibles,material_color
+Con qué material imprimen,material_color
+Se pueden combinar dos colores,material_color
+Tienen color rosa y morado,material_color
+Qué medidas necesitan,medidas_archivo
+Les puedo enviar un archivo STL,medidas_archivo
+Aceptan archivos de diseño,medidas_archivo
+Necesitan el largo y el ancho,medidas_archivo
+Cómo les paso las dimensiones,medidas_archivo
+En qué formato envío el modelo,medidas_archivo
+Puedo mandar el archivo 3MF,medidas_archivo
+Necesitan la altura en centímetros,medidas_archivo
+Debo enviar las medidas de la pieza,medidas_archivo
+Dónde comparto mi archivo para imprimir,medidas_archivo
+Cuánto tardan en entregar,entrega
+Para cuándo estaría listo,entrega
+Hacen envíos,entrega
+Puedo recoger el pedido,entrega
+Cuál es el tiempo de entrega,entrega
+Me lo pueden entregar el viernes,entrega
+Cuántos días tarda la impresión,entrega
+Dónde se recoge el producto,entrega
+Cómo funciona el envío,entrega
+Cuándo puedo pasar por mi pedido,entrega
+Cómo puedo pagar,pago_contacto
+Aceptan transferencia,pago_contacto
+Qué métodos de pago tienen,pago_contacto
+Con quién puedo hablar,pago_contacto
+Quiero contactar a la encargada,pago_contacto
+Me pasan su contacto,pago_contacto
+Se necesita anticipo,pago_contacto
+Puedo hablar con una persona,pago_contacto
+A quién le confirmo el pago,pago_contacto
+Cómo contacto al negocio,pago_contacto

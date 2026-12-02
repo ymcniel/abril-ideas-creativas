@@ -1,0 +1,41 @@
+texto,real,prediccion
+Por ahora es todo hasta luego,despedida,despedida
+Cómo funciona el envío,entrega,entrega
+Se necesita anticipo,pago_contacto,entrega
+Se puede personalizar con el logo de mi empresa,personalizacion,personalizacion
+Ya no necesito nada más gracias,despedida,despedida
+Buen día busco información de impresión,saludo,despedida
+Me explican de qué plástico hacen las figuras,material_color,personalizacion
+Quisiera explorar ejemplos de sus piezas,productos,material_color
+Cuánto cobran por los clickers,precio,precio
+Necesitan el largo y el ancho,medidas_archivo,medidas_archivo
+Quiero un diseño personalizado,personalizacion,personalizacion
+Busco una lista de los artículos que ofrecen,productos,productos
+Trabajan con PLA,material_color,material_color
+Puedo compartir un diseño en 3MF,medidas_archivo,medidas_archivo
+Puedo iniciar una solicitud de cotización,cotizacion,cotizacion
+Qué precio tiene imprimir este diseño,precio,precio
+Hola me gustaría conocer el servicio,saludo,saludo
+Tienen filamento blanco disponible,material_color,material_color
+Necesito indicar también la profundidad,medidas_archivo,medidas_archivo
+Buenas noches necesito orientación,saludo,saludo
+Hola quiero información,saludo,saludo
+Gracias hasta luego,despedida,despedida
+Puedo escoger varios colores en un objeto,material_color,material_color
+Cuáles son sus categorías,productos,material_color
+Cuántos días tarda la impresión,entrega,precio
+Puedo recoger el pedido,entrega,entrega
+Ayúdame a cotizar unas macetas,cotizacion,cotizacion
+Adiós,despedida,despedida
+Las medidas se escriben en milímetros,medidas_archivo,medidas_archivo
+Aceptan diseños hechos por el cliente,personalizacion,medidas_archivo
+Me interesa saber si hacen macetas,productos,entrega
+Es posible recibirlo la próxima semana,entrega,entrega
+Pueden hacer un modelo con mi logo,personalizacion,personalizacion
+Quiero solicitar un presupuesto formal,cotizacion,cotizacion
+Cómo les mando el comprobante de pago,pago_contacto,pago_contacto
+Cómo puedo pagar,pago_contacto,pago_contacto
+Me puedes decir el costo,precio,precio
+Me pueden indicar el medio de contacto,pago_contacto,pago_contacto
+Quisiera reunir los datos de mi pedido,cotizacion,cotizacion
+Se cobra por tamaño o por unidad,precio,precio

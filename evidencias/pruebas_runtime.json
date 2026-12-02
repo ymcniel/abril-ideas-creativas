@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-12-02T12:52:44.816531+00:00",
+  "entorno": "Python local en entorno de desarrollo, no nube publicada",
+  "python": "3.12.16",
+  "pruebas_unitarias": 10,
+  "fallos": 0,
+  "errores": 0,
+  "http_saludo_estado": 200,
+  "http_saludo_accion": "saludo",
+  "http_saludo_segundos": 0.0042486719999033085,
+  "http_sin_token_estado": 401,
+  "streamlit_chat_visible": true,
+  "registro": "test_bad_state (test_app.AppTests.test_bad_state) ... ok\ntest_cancel (test_app.AppTests.test_cancel) ... ok\ntest_health (test_app.AppTests.test_health) ... ok\ntest_image_invalid (test_app.AppTests.test_image_invalid) ... ok\ntest_image_missing (test_app.AppTests.test_image_missing) ... ok\ntest_invalid_json (test_app.AppTests.test_invalid_json) ... ok\ntest_quote_and_validation (test_app.AppTests.test_quote_and_validation) ... ok\ntest_sessions_isolated (test_app.AppTests.test_sessions_isolated) ... ok\ntest_unknown (test_app.AppTests.test_unknown) ... ok\ntest_visual_context (test_app.AppTests.test_visual_context) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.584s\n\nOK\n",
+  "limitacion": "Pruebas técnicas de escenarios definidos; no medición de satisfacción ni tasa de éxito de clientes reales. Latencia de una sola solicitud no es benchmark."
+}

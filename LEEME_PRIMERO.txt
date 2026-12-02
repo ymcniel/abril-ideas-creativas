@@ -1,0 +1,32 @@
+ABRIL IDEAS CREATIVAS - PAQUETE DE CODIGO PARA PUBLICACION DE PRUEBA
+
+Este paquete NO es todavia la entrega academica completa.
+
+PASO SIGUIENTE
+1. Descomprime el ZIP.
+2. Abre https://github.com/ymcniel/abril-ideas-creativas
+3. Selecciona Add file > Upload files.
+4. Arrastra los archivos Y las carpetas del paquete a GitHub.
+   No arrastres el ZIP ni una carpeta extra que encierre todo.
+5. Confirma que app.py, requirements.txt, models/ y data/ queden en la raiz.
+6. Escribe "Integrar aplicacion final para pruebas" y pulsa Commit changes.
+7. Comparte una captura del listado para verificarlo antes de publicar.
+
+No subir contrasenas, tokens ni .streamlit/secrets.toml.
+El modo interno no requiere secretos. Flask arranca dentro de Streamlit usando
+Waitress y HTTP local, sin depender de una computadora personal encendida.
+
+DESPUES
+Publicar desde Streamlit Community Cloud: repo ymcniel/abril-ideas-creativas,
+branch main, main file app.py, Python 3.12. Probar antes de afirmar que funciona.
+
+Se incluyen un notebook opcional de demostracion temporal Cloudflare y README.
+
+PENDIENTE PARA LA ENTREGA COMPLETA
+- Mas imagenes autorizadas y evaluacion visual ampliada.
+- Verificacion de la URL publica, capturas y pruebas en nube.
+- Documento tecnico de 15 a 20 paginas.
+- Video de demostracion de 5 a 10 minutos.
+- Diagramas y analisis final de evidencias.
+
+No se inventaron fotos, fuentes, metricas ni capturas de despliegue.

@@ -1,0 +1,246 @@
+{
+  "muestras": 200,
+  "entrenamiento": 160,
+  "prueba": 40,
+  "semilla": 42,
+  "seleccion": "F1 macro de validación cruzada de 5 folds solo en entrenamiento",
+  "comparacion_cv": {
+    "Naive Bayes": {
+      "f1_macro_media": 0.6795714285714286,
+      "desviacion": 0.06979292338192324,
+      "folds": [
+        0.6192857142857142,
+        0.5954761904761905,
+        0.7945238095238094,
+        0.6933333333333334,
+        0.6952380952380952
+      ]
+    },
+    "SVM lineal": {
+      "f1_macro_media": 0.7305873015873017,
+      "desviacion": 0.05996985469306463,
+      "folds": [
+        0.6461904761904762,
+        0.6964285714285715,
+        0.8226984126984128,
+        0.7230952380952381,
+        0.7645238095238096
+      ]
+    }
+  },
+  "modelo_elegido": "SVM lineal",
+  "reporte_prueba": {
+    "cotizacion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "despedida": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.8888888888888888,
+      "support": 4.0
+    },
+    "entrega": {
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1-score": 0.6666666666666666,
+      "support": 4.0
+    },
+    "material_color": {
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1-score": 0.6666666666666666,
+      "support": 4.0
+    },
+    "medidas_archivo": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.8888888888888888,
+      "support": 4.0
+    },
+    "pago_contacto": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "personalizacion": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "precio": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.8888888888888888,
+      "support": 4.0
+    },
+    "productos": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1-score": 0.4,
+      "support": 4.0
+    },
+    "saludo": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "accuracy": 0.8,
+    "macro avg": {
+      "precision": 0.835,
+      "recall": 0.8,
+      "f1-score": 0.7864285714285715,
+      "support": 40.0
+    },
+    "weighted avg": {
+      "precision": 0.835,
+      "recall": 0.8,
+      "f1-score": 0.7864285714285715,
+      "support": 40.0
+    }
+  },
+  "orden_clases": [
+    "cotizacion",
+    "despedida",
+    "entrega",
+    "material_color",
+    "medidas_archivo",
+    "pago_contacto",
+    "personalizacion",
+    "precio",
+    "productos",
+    "saludo"
+  ],
+  "matriz_confusion": [
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "versiones": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "limitaciones": "200 frases académicas redactadas, no conversaciones de clientes. Posibles similitudes entre formulaciones. Holdout interno no equivale a validación externa ni mide el chatbot completo."
+}
