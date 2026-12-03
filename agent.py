@@ -5,7 +5,7 @@ import unicodedata
 
 FIELDS = ('producto', 'medidas', 'cantidad', 'color', 'fecha')
 QUESTIONS = ('Claro, con gusto te ayudo! Qué producto tienes en mente?', 'Qué medidas necesitas en centímetros? Por ejemplo, 5 x 3 x 1.',
-             'Cuántas piezas necesitas?', 'Qué color te gustaría?', 'Para qué fecha lo necesitas?')
+             'Cuántas piezas necesitas?', 'Qué color te gustaría?', 'Para qué fecha lo necesitas? Día/Mes/Año')
 MONTHS = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
           'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
 
@@ -203,8 +203,8 @@ def step(message, state, classify):
                 return 'No pude identificar una fecha válida que no haya pasado. Escríbela con el año completo, por ejemplo: 25 de mayo de 2027.', state, 'error_fecha'
         pending[field] = value
         if len(pending) == len(FIELDS):
-            state = {'ultima_solicitud': {**pending, 'estado': 'pendiente_revision_humana'}}
-            return 'Solicitud preparada para revisión humana. No se ha enviado al negocio ni confirmado un pedido.', state, 'solicitud_completa'
+            state = {'ultima_solicitud': {**pending, 'estado': 'pendiente_revision_Abril'}}
+            return 'Solicitud preparada para que Abril la revise. No se ha enviado al negocio ni confirmado un pedido.', state, 'solicitud_completa'
         state.update(capturando=True, pendiente=pending)
         return QUESTIONS[len(pending)], state, 'captura_' + field
     if command in ('cotizar', 'presupuesto', 'quiero cotizar'):
