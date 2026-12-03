@@ -30,6 +30,19 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_unknown_measurements_and_feminine_product(self):
+        state = self.chat('quiero sugerencias')['estado']
+        result = self.chat('macetas', state)
+        self.assertIn('las macetas', result['respuesta'])
+        self.assertIn('Las buscas', result['respuesta'])
+        state = self.chat('cotizar')['estado']
+        state = self.chat('maceta', state)['estado']
+        result = self.chat('No sé', state)
+        self.assertEqual(result['accion'], 'ofrecer_medidas_pendientes')
+        self.assertNotIn('medidas', result['estado']['pendiente'])
+        result = self.chat('sí', result['estado'])
+        self.assertEqual(result['estado']['pendiente']['medidas'], 'pendientes de definir con Abril')
+        self.assertIn('Cuántas piezas', result['respuesta'])
     def test_suggestion_alternatives_and_acceptance(self):
         state = self.chat('quiero sugerencias')['estado']
         state = self.chat('decorar', state)['estado']

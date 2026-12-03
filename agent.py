@@ -97,6 +97,8 @@ def step(message, state, classify):
     product = next((name for name, pattern in (
         ('clickers', r'\bclickers?\b'), ('llaveros', r'\bllaveros?\b'),
         ('macetas', r'\bmacetas?\b')) if re.search(pattern, command)), None)
+    article = 'las' if product == 'macetas' else 'los'
+    pronoun = 'Las' if product == 'macetas' else 'Los'
     purpose = next((name for name, pattern in (
         ('decorar', r'\b(decorar|decoracion|decoración|decorativo|decorativa)\b'),
         ('regalar', r'\b(regalar|regalo|regalos|recuerdos|fiesta)\b'),
@@ -104,7 +106,7 @@ def step(message, state, classify):
         if re.search(pattern, command)), None)
     if help_request and not state.get('orientando'):
         if product:
-            return (f'Claro! Busquemos ideas de {product}. Los buscas para ti o para regalar?'), {'orientando': True, 'producto_sugerido': product}, 'sugerencias_producto'
+            return (f'Claro! Busquemos ideas de {product}. {pronoun} buscas para ti o para regalar?'), {'orientando': True, 'producto_sugerido': product}, 'sugerencias_producto'
         note = ' Dejamos la cotización actual; cuando decidas, pulsa Preparar una cotización para empezar de nuevo.' if state.get('capturando') else ''
         if purpose:
             state = {'orientando': True, 'proposito_sugerido': purpose}
@@ -121,7 +123,7 @@ def step(message, state, classify):
         if product:
             state['producto_sugerido'] = product
             if not state.get('proposito_sugerido'):
-                return f'Claro! Te interesan los {product}. Los buscas para ti o para regalar?', state, 'sugerencias_producto'
+                return f'Claro! Te interesan {article} {product}. {pronoun} buscas para ti o para regalar?', state, 'sugerencias_producto'
         chosen = state.get('producto_sugerido')
         if chosen in ('clickers', 'llaveros', 'macetas'):
             if state.get('idea_presentada') == chosen and not purpose and not help_request:
@@ -158,8 +160,26 @@ def step(message, state, classify):
     if state.get('capturando'):
         field = FIELDS[len(pending)]
         value = text
-        if field == 'medidas' and (len(re.findall(r'\d+(?:[.,]\d+)?', text)) < 2 or any(float(n.replace(',', '.')) <= 0 for n in re.findall(r'\d+(?:[.,]\d+)?', text))):
+        normalized = ''.join(c for c in unicodedata.normalize('NFKD', command) if not unicodedata.combining(c))
+        if field == 'medidas':
+            if normalized in ('no se', 'no lo se', 'no las se', 'no tengo medidas', 'no tengo las medidas', 'aun no se', 'todavia no se'):
+                state['ofrecer_medidas_pendientes'] = True
+                return ('No te preocupes! Puedes medir el espacio donde lo quieres colocar. '
+                        'Si aún no tienes las medidas, quieres dejarlas pendientes para revisarlas con Abril? '
+                        'Responde sí o escribe las medidas si ya las tienes.'), state, 'ofrecer_medidas_pendientes'
+            if state.get('ofrecer_medidas_pendientes') and normalized == 'no':
+                state.pop('ofrecer_medidas_pendientes', None)
+                return QUESTIONS[1], state, 'solicitar_medidas'
+            if state.get('ofrecer_medidas_pendientes') and normalized in ('si', 'ok', 'de acuerdo'):
+                value = 'pendientes de definir con Abril'
+                state.pop('ofrecer_medidas_pendientes', None)
+            elif normalized in ('dejar pendientes', 'medidas pendientes'):
+                value = 'pendientes de definir con Abril'
+                state.pop('ofrecer_medidas_pendientes', None)
+        if field == 'medidas' and value != 'pendientes de definir con Abril' and (len(re.findall(r'\d+(?:[.,]\d+)?', text)) < 2 or any(float(n.replace(',', '.')) <= 0 for n in re.findall(r'\d+(?:[.,]\d+)?', text))):
             return 'Necesito al menos largo y ancho en centímetros para continuar. Puedes escribir, por ejemplo, 5 x 3 x 1. Si todavía no lo sabes, escribe ayuda.', state, 'error_medidas'
+        if field == 'medidas':
+            state.pop('ofrecer_medidas_pendientes', None)
         if field == 'cantidad':
             if not text.isdecimal() or not 0 < int(text) <= 10000:
                 return 'Escribe una cantidad entera entre 1 y 10000.', state, 'error_cantidad'
