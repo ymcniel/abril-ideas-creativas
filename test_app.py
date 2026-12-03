@@ -30,6 +30,23 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_suggestion_alternatives_and_acceptance(self):
+        state = self.chat('quiero sugerencias')['estado']
+        state = self.chat('decorar', state)['estado']
+        result = self.chat('que me sugieres?', state)
+        self.assertNotIn('ese espacio', result['respuesta'])
+        result = self.chat('que otros productos tienen?', result['estado'])
+        self.assertEqual(result['accion'], 'mostrar_alternativas')
+        self.assertIn('clickers', result['respuesta'])
+        result = self.chat('una maceta', result['estado'])
+        previous = result['respuesta']
+        result = self.chat('maceta', result['estado'])
+        self.assertNotEqual(result['respuesta'], previous)
+        result = self.chat('ok', result['estado'])
+        self.assertEqual(result['accion'], 'ofrecer_cotizacion')
+        result = self.chat('sí', result['estado'])
+        self.assertEqual(result['accion'], 'cotizacion_desde_idea')
+        self.assertEqual(result['estado']['pendiente'], {'producto': 'macetas'})
     def test_commercial_questions_during_suggestions(self):
         state = self.chat('quiero sugerencias')['estado']
         state = self.chat('decorar', state)['estado']

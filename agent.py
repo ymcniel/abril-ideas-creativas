@@ -77,6 +77,22 @@ def step(message, state, classify):
         if re.search(r'\b(pagar|pago|pagos|deposito|transferencia)\b', normalized):
             return ('Para pagar, primero confirma la cotización y las instrucciones directamente con Abril. '
                     'Este prototipo no recibe pagos ni datos bancarios.'), state, 'pago_contacto'
+        if re.search(r'\b(productos|catalogo|alternativas|opciones)\b', normalized) or normalized in ('otra cosa', 'algo diferente'):
+            state.pop('producto_sugerido', None)
+            state.pop('idea_presentada', None)
+            return ('Podemos explorar llaveros, clickers y macetas! Otros diseños necesitan revisión de Abril. '
+                    'Cuál te interesa?'), state, 'mostrar_alternativas'
+        if normalized in ('ok', 'okay', 'si', 'claro', 'perfecto', 'me gusta', 'esta bien', 'de acuerdo'):
+            if state.get('confirmar_cotizacion'):
+                chosen = state.get('producto_sugerido')
+                if chosen:
+                    return QUESTIONS[1], {'capturando': True, 'pendiente': {'producto': chosen}}, 'cotizacion_desde_idea'
+                return QUESTIONS[0], {'capturando': True, 'pendiente': {}}, 'cotizacion'
+            state['confirmar_cotizacion'] = True
+            return 'Perfecto! Quieres que preparemos una solicitud de cotización? Responde sí o sigue contándome tu idea.', state, 'ofrecer_cotizacion'
+        if normalized in ('no', 'no gracias'):
+            state.pop('confirmar_cotizacion', None)
+            return 'Sin problema! Podemos seguir explorando. Quieres ver otros productos o tienes otra pregunta?', state, 'seguir_explorando'
     help_request = bool(re.search(r'\b(ayuda|sugerencias|ideas|recomiend\w*)\b', command))
     product = next((name for name, pattern in (
         ('clickers', r'\bclickers?\b'), ('llaveros', r'\bllaveros?\b'),
@@ -99,6 +115,7 @@ def step(message, state, classify):
         return ('Vamos a buscar ideas! Podemos explorar llaveros para recuerdos, macetas para decorar o clickers. '
                 'Son ideas de referencia; el diseño y la disponibilidad necesitan revisión. Es para regalar, decorar u organizar?' + note), {'orientando': True}, 'ayuda'
     if state.get('orientando') and command not in ('cotizar', 'presupuesto', 'quiero cotizar'):
+        state.pop('confirmar_cotizacion', None)
         if purpose:
             state['proposito_sugerido'] = purpose
         if product:
@@ -107,16 +124,20 @@ def step(message, state, classify):
                 return f'Claro! Te interesan los {product}. Los buscas para ti o para regalar?', state, 'sugerencias_producto'
         chosen = state.get('producto_sugerido')
         if chosen in ('clickers', 'llaveros', 'macetas'):
+            if state.get('idea_presentada') == chosen and not purpose and not help_request:
+                return (f'Seguimos con {chosen}! Puedes contarme el color o estilo que te gustaría, preguntar por precio o entrega, '
+                        'o pulsar Preparar una cotización.'), state, 'continuar_producto'
             ideas = {
                 'clickers': 'podrías explorar una combinación de colores o una temática que le guste a quien lo recibirá',
                 'llaveros': 'podrías explorar una inicial, una figura sencilla o una temática para el recuerdo',
                 'macetas': 'podrías explorar una forma geométrica o colores que combinen con el espacio',
             }
             context = f" para {state['proposito_sugerido']}" if state.get('proposito_sugerido') else ''
+            state['idea_presentada'] = chosen
             return (f'Como idea de {chosen}{context}, {ideas[chosen]}. Son propuestas para revisar con Abril, no diseños confirmados. '
                     'Si quieres preparar una solicitud, pulsa Preparar una cotización.'), state, 'sugerencias_contexto'
         if state.get('proposito_sugerido'):
-            if not purpose and not help_request:
+            if not purpose and not help_request and re.search(r'\b(escritorio|repisa|sala|recamara|recámara|oficina|cocina|mesa|habitacion|habitación|balcon|balcón)\b', command):
                 use = state['proposito_sugerido']
                 if use == 'decorar':
                     return ('Para ese espacio, una maceta de forma geométrica o de colores neutros podría ser un punto de partida! '
@@ -125,6 +146,12 @@ def step(message, state, classify):
                 if use == 'organizar':
                     return ('Para ese uso, podríamos explorar compartimentos o separadores a medida! '
                             'Abril debe revisar el diseño. Pulsa Preparar una cotización si quieres reunir los detalles.'), state, 'sugerencias_uso'
+            if not purpose:
+                idea = {'decorar': 'una maceta geométrica o una combinación de colores',
+                        'organizar': 'un diseño con separadores a medida',
+                        'regalar': 'un llavero con una inicial o un clicker con una temática'}[state['proposito_sugerido']]
+                return (f'Podríamos explorar {idea}! Si buscas otra opción, escribe otros productos. '
+                        'Abril debe revisar cualquier diseño antes de fabricarlo.'), state, 'sugerencias_aclaracion'
             return suggestion_for_purpose(state['proposito_sugerido']), state, 'sugerencias_proposito'
         return ('Con gusto! Para regalar podemos explorar llaveros o clickers; para decorar, macetas. '
                 'Cuál de esos productos te interesa?'), state, 'sugerencias'
