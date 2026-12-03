@@ -30,6 +30,16 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_commercial_questions_during_suggestions(self):
+        state = self.chat('quiero sugerencias')['estado']
+        state = self.chat('decorar', state)['estado']
+        for message, action in [('cuanto costaria?', 'precio'), ('cuánto cuesta?', 'precio'),
+                                ('cuánto tarda la entrega?', 'entrega'), ('cómo puedo pagar?', 'pago_contacto')]:
+            result = self.chat(message, state)
+            self.assertEqual(result['accion'], action)
+            self.assertEqual(result['estado'], state)
+            self.assertIn('Abril', result['respuesta'])
+            self.assertNotIn('encargada', result['respuesta'])
     def test_suggestions_purpose_continuity(self):
         state = self.chat('quiero sugerencias')['estado']
         result = self.chat('que me recomiendas?', state)

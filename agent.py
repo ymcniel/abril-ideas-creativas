@@ -37,20 +37,20 @@ def parse_delivery_date(text):
 ANSWERS = {
  'saludo': 'Hola. Soy el asistente de Abril Ideas Creativas. Puedo orientarte o reunir una solicitud de cotización.',
  'despedida': 'Gracias por consultar Abril Ideas Creativas.',
- 'productos': 'Este prototipo reconoce llaveros, clickers y macetas. Otros diseños requieren revisión de la encargada.',
+ 'productos': 'Este prototipo reconoce llaveros, clickers y macetas. Otros diseños requieren revisión de Abril.',
  'precio': 'El precio depende del diseño, medidas y cantidad. Escribe cotizar para preparar una solicitud.',
- 'personalizacion': 'Describe tu idea. La encargada debe confirmar su viabilidad y los permisos del diseño.',
- 'material_color': 'Indica material, color y uso deseados. La disponibilidad debe confirmarla la encargada.',
+ 'personalizacion': 'Describe tu idea. Abril debe confirmar su viabilidad y los permisos del diseño.',
+ 'material_color': 'Indica material, color y uso deseados. La disponibilidad debe confirmarla Abril.',
  'medidas_archivo': 'Indica las dimensiones y si cuentas con STL o 3MF. Este formulario solo recibe imágenes de referencia.',
  'entrega': 'La fecha y modalidad de entrega requieren confirmación humana; el asistente no promete plazos.',
- 'pago_contacto': 'Los pagos y el contacto comercial deben confirmarse con la encargada. Aquí no se realizan cobros.',
+ 'pago_contacto': 'Los pagos y el contacto comercial deben confirmarse con Abril. Aquí no se realizan cobros.',
 }
 
 def suggestion_for_purpose(purpose):
     return {
         'decorar': 'Para decorar, podríamos explorar una maceta! La quieres para un escritorio, una repisa u otro espacio? Si ya tienes otro producto en mente, cuéntame cuál.',
         'regalar': 'Para regalar, podemos explorar un llavero personalizado o un clicker! Cuál de los dos te interesa?',
-        'organizar': 'Para organizar, podríamos explorar un organizador a medida! Es para un escritorio, maquillaje u otro uso? El diseño necesita revisión de la encargada.',
+        'organizar': 'Para organizar, podríamos explorar un organizador a medida! Es para un escritorio, maquillaje u otro uso? El diseño necesita revisión de Abril.',
     }[purpose]
 
 def step(message, state, classify):
@@ -63,8 +63,20 @@ def step(message, state, classify):
     if not text:
         return 'Escribe un mensaje para continuar.', state, 'entrada_vacia'
     if command in ('consultar mi pedido', 'estatus de mi pedido', 'solicitar un cambio', 'cambiar orden'):
-        return ('Con gusto te oriento! Para consultar o cambiar un pedido, contacta a la encargada por el canal donde lo realizaste. '
+        return ('Con gusto te oriento! Para consultar o cambiar un pedido, contacta a Abril por el canal donde lo realizaste. '
                 'Este prototipo no está conectado al registro de pedidos y no puede confirmar estatus ni cambios. No compartas datos personales aquí.'), {}, 'orientacion_pedido'
+    if state.get('orientando'):
+        normalized = ''.join(c for c in unicodedata.normalize('NFKD', command)
+                             if not unicodedata.combining(c))
+        if re.search(r'\b(precio|precios|cuesta|cuestan|costaria|costarian|costo|costos|vale|valen)\b', normalized):
+            return ('El precio depende del diseño, las medidas y la cantidad. Podemos preparar una solicitud '
+                    'para que Abril la revise! Pulsa Preparar una cotización si quieres continuar.'), state, 'precio'
+        if re.search(r'\b(entrega|envio|envios|plazo|tarda|tardan|demora)\b', normalized):
+            return ('Abril debe confirmar la fecha y la modalidad de entrega según el diseño y la cantidad. '
+                    'Aquí no puedo prometer un plazo. Puedes preparar una cotización para indicar la fecha que necesitas.'), state, 'entrega'
+        if re.search(r'\b(pagar|pago|pagos|deposito|transferencia)\b', normalized):
+            return ('Para pagar, primero confirma la cotización y las instrucciones directamente con Abril. '
+                    'Este prototipo no recibe pagos ni datos bancarios.'), state, 'pago_contacto'
     help_request = bool(re.search(r'\b(ayuda|sugerencias|ideas|recomiend\w*)\b', command))
     product = next((name for name, pattern in (
         ('clickers', r'\bclickers?\b'), ('llaveros', r'\bllaveros?\b'),
@@ -101,7 +113,7 @@ def step(message, state, classify):
                 'macetas': 'podrías explorar una forma geométrica o colores que combinen con el espacio',
             }
             context = f" para {state['proposito_sugerido']}" if state.get('proposito_sugerido') else ''
-            return (f'Como idea de {chosen}{context}, {ideas[chosen]}. Son propuestas para revisar con la encargada, no diseños confirmados. '
+            return (f'Como idea de {chosen}{context}, {ideas[chosen]}. Son propuestas para revisar con Abril, no diseños confirmados. '
                     'Si quieres preparar una solicitud, pulsa Preparar una cotización.'), state, 'sugerencias_contexto'
         if state.get('proposito_sugerido'):
             if not purpose and not help_request:
@@ -112,7 +124,7 @@ def step(message, state, classify):
                             'también puedes decirme otro producto.'), state, 'sugerencias_espacio'
                 if use == 'organizar':
                     return ('Para ese uso, podríamos explorar compartimentos o separadores a medida! '
-                            'La encargada debe revisar el diseño. Pulsa Preparar una cotización si quieres reunir los detalles.'), state, 'sugerencias_uso'
+                            'Abril debe revisar el diseño. Pulsa Preparar una cotización si quieres reunir los detalles.'), state, 'sugerencias_uso'
             return suggestion_for_purpose(state['proposito_sugerido']), state, 'sugerencias_proposito'
         return ('Con gusto! Para regalar podemos explorar llaveros o clickers; para decorar, macetas. '
                 'Cuál de esos productos te interesa?'), state, 'sugerencias'
