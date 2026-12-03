@@ -4,6 +4,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 from PIL import Image
+from whatsapp_contact import request_summary, whatsapp_url
 
 LOGO = Path(__file__).parent / 'logo_abril.webp'
 st.set_page_config(page_title='Abril Ideas Creativas', page_icon=Image.open(LOGO))
@@ -43,12 +44,13 @@ else:
 headers = {'X-API-Key': key} if key else {}
 st.session_state.setdefault('estado', {})
 st.session_state.setdefault('mensajes', [])
-st.info('No ingreses nombres, domicilios ni datos de pago. Las solicitudes no se envían al negocio; requieren revisión humana.')
-with st.expander('Clasificar una imagen de referencia'):
+st.info('No ingreses nombres, domicilios ni datos de pago. Aquí preparas tu solicitud; para hacerla llegar a Abril, continúa por WhatsApp y pulsa Enviar. Abril debe confirmar la cotización.')
+with st.expander('Demostración académica de reconocimiento de imágenes (opcional)'):
+    st.caption('Esta prueba no es necesaria para cotizar. Las imágenes de esta sección no se adjuntan ni se envían a Abril. Si tienes una muestra, puedes adjuntarla directamente en WhatsApp.')
     image = st.file_uploader('JPG, PNG o WEBP hasta 5 MB', type=['jpg','jpeg','png','webp'])
     if image is not None:
         st.image(image, width=300)
-        if st.button('Clasificar imagen'):
+        if st.button('Analizar imagen de demostración'):
             try:
                 if image.size > 5 * 1024 * 1024:
                     raise ValueError('Tamaño no permitido')
@@ -91,4 +93,14 @@ if message := (selected_message or typed_message):
         st.session_state.mensajes.extend([('user', message), ('assistant', data['respuesta'])])
         st.rerun()
 if st.session_state.estado.get('ultima_solicitud'):
-    st.json(st.session_state.estado['ultima_solicitud'])
+    solicitud = st.session_state.estado['ultima_solicitud']
+    st.subheader('Tu solicitud para Abril')
+    st.text(request_summary(solicitud))
+    st.info('Si tienes alguna idea en mente o una imagen de ejemplo, adjúntala en WhatsApp para que Abril la revise.')
+    st.link_button('Continuar por WhatsApp con Abril', whatsapp_url(solicitud))
+    st.caption('El botón abre un mensaje preparado. Revísalo y pulsa Enviar en WhatsApp. Esta app no confirma el envío ni la recepción y no adjunta imágenes automáticamente.')
+    with st.expander('Ver datos técnicos de la solicitud'):
+        st.json(solicitud)
+else:
+    st.link_button('Contactar a Abril por WhatsApp', whatsapp_url())
+    st.caption('Abre WhatsApp para consultar un pedido o solicitar un cambio directamente con Abril.')
