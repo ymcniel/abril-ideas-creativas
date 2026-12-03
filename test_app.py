@@ -30,6 +30,23 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result['estado']['ultima_solicitud']['cantidad'], 12)
     def test_cancel(self):
         self.assertEqual(self.chat('cancelar', self.chat('cotizar')['estado'])['estado'], {})
+    def test_suggestions_purpose_continuity(self):
+        state = self.chat('quiero sugerencias')['estado']
+        result = self.chat('que me recomiendas?', state)
+        self.assertNotIn('Vamos a buscar ideas!', result['respuesta'])
+        result = self.chat('decorar', result['estado'])
+        self.assertEqual(result['estado']['proposito_sugerido'], 'decorar')
+        self.assertIn('maceta', result['respuesta'])
+        self.assertNotIn('clicker', result['respuesta'])
+        result = self.chat('un escritorio', result['estado'])
+        self.assertEqual(result['accion'], 'sugerencias_espacio')
+        result = self.chat('clickers', result['estado'])
+        self.assertEqual(result['estado']['producto_sugerido'], 'clickers')
+        result = self.chat('para regalar', result['estado'])
+        self.assertIn('clickers para regalar', result['respuesta'])
+        result = self.chat('qué me recomiendas?', result['estado'])
+        self.assertEqual(result['estado']['producto_sugerido'], 'clickers')
+        self.assertEqual(result['estado']['proposito_sugerido'], 'regalar')
     def test_suggestions_keep_product(self):
         for product in ('clickers', 'llaveros', 'macetas'):
             state = self.chat('quiero sugerencias')['estado']
