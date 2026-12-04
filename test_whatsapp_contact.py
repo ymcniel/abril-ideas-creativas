@@ -23,5 +23,11 @@ class WhatsAppTests(unittest.TestCase):
         self.assertIn('impresión 3D', parse_qs(urlparse(whatsapp_url()).query)['text'][0])
         self.assertIn('Pendientes de definir con Abril', request_summary({'producto': 'macetas'}))
 
+    def test_optional_style_details(self):
+        data = dict(producto='macetas', detalles=['con caritas & flores'])
+        message = parse_qs(urlparse(whatsapp_url(data)).query)['text'][0]
+        self.assertIn('Detalle de referencia: con caritas & flores', message)
+        self.assertNotIn('Detalle de referencia:', request_summary({'producto': 'macetas'}))
+
 if __name__ == '__main__':
     unittest.main()
