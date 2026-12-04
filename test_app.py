@@ -146,5 +146,36 @@ class AppTests(unittest.TestCase):
         self.assertEqual(r['accion'],'interpretar_imagen')
         self.assertIn('macetas',r['respuesta'])
 
+    def test_visual_query_preserves_every_quote_step_and_suggestions(self):
+        values = [('producto', 'llaveros'), ('medidas', '5x7'), ('cantidad', 4), ('color', 'azul')]
+        states = [{'orientando': True, 'producto_sugerido': 'llaveros'},
+                  {'orientando': True, 'producto_por_confirmar': 'llaveros',
+                   'mensaje_producto_por_confirmar': 'llavefros'}]
+        states.extend({'capturando': True, 'pendiente': dict(values[:i])} for i in range(5))
+        for state in states:
+            state['visual'] = {'categoria': 'macetas'}
+            with self.subTest(state=state):
+                result = self.chat('resultado', state)
+                self.assertEqual(result['accion'], 'interpretar_imagen')
+                self.assertEqual(result['estado'], state)
+                self.assertIn('macetas', result['respuesta'])
+
+    def test_visual_query_without_image_is_not_saved_as_product(self):
+        state = {'capturando': True, 'pendiente': {}}
+        result = self.chat('resultado', state)
+        self.assertEqual(result['accion'], 'sin_imagen')
+        self.assertEqual(result['estado'], state)
+
+    def test_negative_or_zero_measurements_are_rejected(self):
+        state = {'capturando': True, 'pendiente': {'producto': 'macetas'}}
+        for message in ('-5x7', '5 x -7', '−5 x 7', '5 x –7', '- 5 x 7', '5 x 0'):
+            with self.subTest(message=message):
+                result = self.chat(message, state)
+                self.assertEqual(result['accion'], 'error_medidas')
+                self.assertEqual(result['estado'], state)
+        for message in ('5x7', '5 x 7 x 8 cm', '5,5 x 7,2'):
+            with self.subTest(message=message):
+                self.assertEqual(self.chat(message, state)['accion'], 'captura_medidas')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

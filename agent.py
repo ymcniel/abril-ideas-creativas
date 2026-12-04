@@ -149,6 +149,19 @@ def step(message, state, classify):
     if command in ('consultar mi pedido', 'estatus de mi pedido', 'solicitar un cambio', 'cambiar orden'):
         return ('Con gusto te oriento! Para consultar o cambiar un pedido, contacta a Abril por el canal donde lo realizaste. '
                 'Este prototipo no está conectado al registro de pedidos y no puede confirmar estatus ni cambios. No compartas datos personales aquí.'), {}, 'orientacion_pedido'
+    # Consultar la imagen es una interrupción, no el valor de un campo del pedido.
+    # Se conserva el borrador y cualquier propuesta pendiente de confirmación.
+    if normalized in ('resultado', 'que ves', 'que producto es'):
+        category = (state.get('visual') or {}).get('categoria')
+        if category not in PRODUCT_FORMS:
+            return 'Analiza primero una imagen en la demostración académica para consultar su resultado.', state, 'sin_imagen'
+        answer = (f'La imagen se clasificó como {category}. Es una propuesta experimental que debes confirmar; '
+                  'no cambia los datos de tu solicitud ni adjunta la imagen a WhatsApp.')
+        if state.get('capturando'):
+            answer += ' Seguimos con tu solicitud. ' + QUESTIONS[len(pending)]
+        else:
+            answer += ' Escribe cotizar si deseas preparar una solicitud.'
+        return answer, state, 'interpretar_imagen'
     if state.get('producto_por_confirmar'):
         proposed = state.pop('producto_por_confirmar')
         original = state.pop('mensaje_producto_por_confirmar', '')
@@ -298,8 +311,11 @@ def step(message, state, classify):
             elif normalized in ('dejar pendientes', 'medidas pendientes'):
                 value = 'pendientes de definir con Abril'
                 state.pop('ofrecer_medidas_pendientes', None)
-        if field == 'medidas' and value != 'pendientes de definir con Abril' and (len(re.findall(r'\d+(?:[.,]\d+)?', text)) < 2 or any(float(n.replace(',', '.')) <= 0 for n in re.findall(r'\d+(?:[.,]\d+)?', text))):
-            return 'Necesito al menos largo y ancho en centímetros para continuar. Puedes escribir, por ejemplo, 5 x 3 x 1. Si todavía no lo sabes, escribe ayuda.', state, 'error_medidas'
+        if field == 'medidas' and value != 'pendientes de definir con Abril':
+            signed_text = re.sub(r'([+-])\s+(?=\d)', r'\1', text.replace('−', '-').replace('–', '-'))
+            dimensions = re.findall(r'[+-]?\d+(?:[.,]\d+)?', signed_text)
+            if len(dimensions) < 2 or any(float(n.replace(',', '.')) <= 0 for n in dimensions):
+                return 'Necesito al menos largo y ancho con valores mayores que cero, en centímetros. Puedes escribir, por ejemplo, 5 x 3 x 1. Si todavía no lo sabes, escribe ayuda.', state, 'error_medidas'
         if field == 'medidas':
             state.pop('ofrecer_medidas_pendientes', None)
         if field == 'cantidad':
@@ -339,11 +355,6 @@ def step(message, state, classify):
         return note + QUESTIONS[len(pending)], state, 'captura_' + field
     if command in ('ayuda', 'menu', 'menú'):
         return 'Pregunta por productos, precios, personalización o entrega. Escribe cotizar para preparar una solicitud, o cancelar para borrarla.', state, 'ayuda'
-    if command in ('resultado', 'que ves', 'qué ves', 'que producto es', 'qué producto es') and state.get('visual'):
-        category = state['visual'].get('categoria')
-        if category not in ('llaveros','macetas','clickers'):
-            return 'Clasifica una imagen válida primero.', state, 'sin_imagen'
-        return f'La imagen se clasificó como {category}. Es una propuesta experimental que debes confirmar. Escribe cotizar si deseas preparar una solicitud.', state, 'interpretar_imagen'
     intent, similarity = classify(text)
     if intent == 'cotizacion':
         return start_quote(state)
